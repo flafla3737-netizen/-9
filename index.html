@@ -442,7 +442,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
 import {
-  getFirestore, collection, addDoc, doc, updateDoc, deleteDoc,
+  initializeFirestore, collection, addDoc, doc, updateDoc, deleteDoc,
   onSnapshot, query, orderBy
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
@@ -547,7 +547,7 @@ function initFirebase(config){
   try{
     const app = initializeApp(config);
     const dbId = config.databaseId || '(default)';
-    db = getFirestore(app, dbId);
+    db = initializeFirestore(app, {}, dbId);
     booksCollectionRef = collection(db, 'books');
     setSyncStatus('pending', '연결 확인 중');
     subscribeBooks();
